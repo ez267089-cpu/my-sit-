@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Secret</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: black;
+      color: white;
+    }
+    #content {
+      display: none;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    #countdown {
+      font-size: 50px;
+      margin-top: 20px;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+<h2 id="title">ادخل الباسورد</h2>
+<input type="password" id="password" placeholder="Password">
+<br>
+<button onclick="checkPassword()">دخول</button>
+
+<div id="content">
+  <h2>💌 رسالة ليك</h2>
+  <p>
+    عايز اقولك انك وحشاني ومش عارف ودماغي مسابتنيش لحد ما فكرت ف الفكره دي يارب تعجبك ❤️
+  </p>
+  <div id="countdown">5</div>
+</div>
+
+<script>
+function checkPassword() {
+  var pass = document.getElementById("password").value;
+
+  if (pass === "1122005") {
+
+    // اخفاء عناصر الباسورد
+    document.getElementById("title").style.display = "none";
+    document.getElementById("password").style.display = "none";
+    document.querySelector("button").style.display = "none";
+
+    // اظهار المحتوى
+    document.getElementById("content").style.display = "block";
+
+    let count = 5;
+    let countdownEl = document.getElementById("countdown");
+
+    let timer = setInterval(() => {
+      count--;
+      countdownEl.innerText = count;
+
+      if (count === 0) {
+        clearInterval(timer);
+
+        // فتح الفيديو
+        window.location.href = "https://youtube.com/shorts/llmivX3bYxY";
+      }
+    }, 1000);
+
+  } else {
+    alert("❌ باسورد غلط");
+  }
+}
+</script>
+
+</body>
+</html>
